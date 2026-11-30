@@ -48,3 +48,11 @@
 @media(max-width:360px){.theme-winter .winter-character{width:48px;flex-basis:48px;height:76px}.theme-winter .winter-scene-label{font-size:8px;letter-spacing:1px}.theme-winter .champions-header .winter-character{width:55px;flex-basis:55px;height:86px}.theme-winter #homeScreen .ranking-row{padding:10px 6px}}
 @media(prefers-reduced-motion:reduce){.theme-winter .winter-snow{display:none}.theme-winter .winter-scene-label i{animation:none}}
 .theme-winter .member-pass>.winter-scene{grid-column:1/-1;width:100%;min-width:0;margin-top:10px}.theme-winter .pass-total,.theme-winter .player-member-pass .pass-points strong{color:#eefaff}.theme-winter .home-card{border-radius:14px;padding-left:12px;padding-right:12px}
+
+/* Static snow rests within the upper rim, above the card's content padding. */
+.theme-winter .member-pass::after{
+  content:'';position:absolute;top:0;left:7px;right:7px;height:12px;
+  border-radius:14px 14px 5px 5px;pointer-events:none;user-select:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 16' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23badfeb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0H400V5Q392 13 377 10Q363 9 354 13Q341 17 326 9Q307 4 289 6Q271 11 246 6Q219 3 196 6Q174 10 150 5Q126 2 107 7Q85 12 66 8Q53 6 43 12Q30 17 17 10Q7 9 0 12Z' fill='url(%23s)'/%3E%3Cpath d='M10 2Q33 0 53 3M339 3Q362 0 388 2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center top/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 3px #b6eaff30);animation:none;transition:none;
+}

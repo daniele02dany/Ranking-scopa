@@ -1,5 +1,5 @@
 /* Bump VERSION whenever ANY shell asset changes; deploy the complete release together. */
-const VERSION = 'v14';
+const VERSION = 'v15';
 const PREFIX = 'ranking-scopa-static-' + encodeURIComponent(new URL('./', self.location.href).pathname) + '-';
 const CACHE = PREFIX + VERSION;
 const ROOT = new URL('./', self.location.href);
@@ -27,3 +27,4 @@ self.addEventListener('fetch', event => {
   // Exact local allowlist only. No Firebase, Auth, Firestore or arbitrary runtime caching.
   event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(key)) || fetch(request)));
 });
+

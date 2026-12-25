@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 150" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#7aaac3"/><stop offset="1" stop-color="#163855"/></linearGradient>
+  <g id="fir">
+   <path d="M0 0L-8 22 -4 20 -13 35 -7 33 -17 49H17L8 33 13 35 5 20 8 22Z" fill="#0b2337"/>
+   <path d="M0 0L-9 23 0 17 7 20ZM-4 23L-14 36 -2 30 9 33 3 28ZM-8 36L-18 50 -2 43 14 46 3 40Z" fill="#b9e6f4"/>
+  </g>
+  <g id="lodge">
+   <path d="M1 30V12L17 0 33 12V30Z" fill="#16293a"/>
+   <path d="M-3 13L17 -2 36 13M28 3V-2" stroke="#bce3f6" stroke-width="4" fill="none"/>
+   <path d="M6 17H11V23H6ZM22 17H27V23H22ZM14 7H19V12H14Z" fill="#ffda90"/>
+  </g>
+ </defs>
+ <path d="M0 64L58 103 104 66 138 88 168 79 246 123 310 102 357 118 412 85 441 94 476 68 503 88 545 46 640 96V150H0" fill="#224965"/>
+ <path d="M0 90L72 57 128 108 165 91 233 131 294 116 340 131 407 104 433 110 481 88 511 96 568 55 640 108V150H0" fill="url(#ridge)"/>
+ <path d="M22 80L72 57 117 98 80 75 84 85 66 67 48 81 53 73ZM142 102L165 91 193 108 165 99 161 105 156 99ZM511 96L568 55 626 98 576 74 581 87 560 68 546 86 548 79Z" fill="#b6def2"/>
+ <path d="M0 104Q99 100 188 130T372 133T518 117T640 97V150H0" fill="#14324a"/>
+ <use xlink:href="#fir" transform="translate(21 72) scale(1.3)"/><use xlink:href="#fir" x="48" y="95"/>
+ <use xlink:href="#lodge" x="76" y="106"/><use xlink:href="#lodge" transform="translate(111 115) scale(.8)"/>
+ <use xlink:href="#fir" transform="translate(148 99) scale(.9)"/><use xlink:href="#fir" transform="translate(171 115) scale(.6)"/>
+ <use xlink:href="#fir" transform="translate(460 111) scale(.6)"/><use xlink:href="#lodge" x="485" y="105"/>
+ <use xlink:href="#lodge" transform="translate(522 91) scale(1.3)"/><use xlink:href="#fir" x="578" y="87"/><use xlink:href="#fir" transform="translate(610 65) scale(1.5)"/>
+ <path d="M0 126Q45 141 95 132T179 134Q285 152 404 137T523 130T640 116V150H0Z" fill="#aacfe2"/>
+ <path d="M0 131Q68 152 129 138T278 147Q398 150 490 132T640 130V150H0Z" fill="#41647f"/>
+</svg>

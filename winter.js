@@ -9,7 +9,9 @@ function isWinterHolidaySeason(date = new Date()) {
   const root=document.documentElement;
   let timer;
   function updateWinterTheme(){
-    root.classList.toggle('theme-winter',isWinterHolidaySeason());
+    const active = isWinterHolidaySeason();
+    root.classList.toggle('theme-winter',active);
+    syncMotion(active);
     clearTimeout(timer);
     timer=setTimeout(updateWinterTheme,60000-Date.now()%60000);
   }
@@ -41,5 +43,72 @@ function isWinterHolidaySeason(date = new Date()) {
   }
   const snow=document.createElement('div');snow.className='winter-decoration winter-snow';snow.setAttribute('aria-hidden','true');
   for(let i=0;i<8;i++){const flake=document.createElement('span');flake.textContent='❄';flake.style.cssText='--x:'+((i*13+5)%100)+'%;--delay:-'+i*1.7+'s;--duration:'+(15+i)+'s';snow.appendChild(flake);}document.body.appendChild(snow);
+  // One shared panorama, clear of the controls on every screen.
+  const sky = document.createElement('div');
+  sky.className = 'winter-decoration winter-sky';
+  sky.setAttribute('aria-hidden', 'true');
+  sky.innerHTML = `
+    <div class="winter-moon"></div>
+    <div class="winter-horizon"></div>
+    <div class="winter-flight">
+      <div class="winter-heading">
+        <div class="winter-team">
+          <div class="winter-trail"></div>
+          <div class="winter-sleigh"></div>
+        </div>
+      </div>
+    </div>
+    <div class="winter-parcels">${icon('gift')}${icon('gift')}</div>
+    <div class="winter-parcels winter-parcels-right">${icon('gift')}${icon('gift')}</div>`;
+  document.querySelector('.app').before(sky);
+  const flight = sky.querySelector('.winter-flight');
+  const trail = sky.querySelector('.winter-trail');
+  function spark(parent, className, x, y, i) {
+    const point = document.createElement('i');
+    point.className = className;
+    point.style.cssText = 'left:'+x+'%;top:'+y+'%;animation-delay:-'+(i*0.73)+'s';
+    parent.appendChild(point);
+    return point;
+  }
+  for (let i=0; i<16; i++) {
+    spark(sky, 'winter-star', (i*37+3)%99, (i*29+6)%62, i);
+    const particle = spark(trail, 'winter-spark', (i*31)%98, (i*47+12)%80, i);
+    if (i%5 === 0) particle.textContent = '❄︎';
+  }
+  for (const header of document.querySelectorAll('.brand-bar, .champions-header')) {
+    const lights = document.createElement('div');
+    lights.className = 'winter-decoration winter-lights';
+    lights.setAttribute('aria-hidden','true');
+    for (let i=0; i<13; i++) spark(lights, 'winter-bulb', 2+i*8, 0, i);
+    header.appendChild(lights);
+  }
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let nextFlight, reverse = false, firstFlight = true;
+  function launch() {
+    nextFlight = undefined;
+    if (document.hidden || motion.matches || !isWinterHolidaySeason()) return;
+    flight.classList.toggle('winter-return', reverse);
+    flight.classList.add('winter-flying');
+    reverse = !reverse;
+    firstFlight = false;
+    // Measure intervals from takeoff, including the time spent in flight.
+    nextFlight = setTimeout(launch, 25000 + Math.random()*20000);
+  }
+  flight.addEventListener('animationend', event => {
+    if (event.target === flight) flight.classList.remove('winter-flying');
+  });
+  function syncMotion(active) {
+    root.classList.toggle('winter-paused', active && document.hidden);
+    if (!active || document.hidden || motion.matches) {
+      clearTimeout(nextFlight);
+      nextFlight = undefined;
+      flight.classList.remove('winter-flying');
+    } else if (nextFlight === undefined) {
+      nextFlight = setTimeout(launch, firstFlight ? 1400 : 25000 + Math.random()*20000);
+    }
+  }
+  if (motion.addEventListener) motion.addEventListener('change', updateWinterTheme);
+  else motion.addListener(updateWinterTheme);
   window.addEventListener('pageshow',updateWinterTheme);window.addEventListener('focus',updateWinterTheme);document.addEventListener('visibilitychange',updateWinterTheme);updateWinterTheme();
 })();
